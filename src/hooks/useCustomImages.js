@@ -21,6 +21,8 @@ function saveToStorage(images) {
   } catch (e) {
     if (e.name === 'QuotaExceededError') {
       alert('Could not save: browser storage is full. Try deleting some custom images.');
+    } else {
+      console.error('Failed to save custom images to localStorage:', e);
     }
   }
 }
