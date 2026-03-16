@@ -1,16 +1,13 @@
-# React + Vite
+# Pixel Art Worksheet Generator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A mostly vibe coded webapp to generate pixel art math worksheets for my kids that can be printed. 
 
-Currently, two official plugins are available:
+What?
+-  A 20x20 grid of boxes with numbers or simple math equtions
+- A key of color mappings, for example [1] = Brown and [2] = Blue
+- Fill in the box with the appropriate color from the key, so for example a box with "1+1" would be Blue usign the above example. 
+- When all filled in it makes a pixel art image such as a lion, tiger, dog, cat, puppy, etc. 
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+TODO:
+- Simple image editing
+- Make the existing examples a bit nicer looking 
