@@ -33,22 +33,23 @@ export default function App() {
       setSelectedImage(IMAGES[0].id);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // selectedImage intentionally excluded — effect is a deletion guard, not a sync
   }, [customImages]);
 
   const handleGenerate = useCallback(() => {
-    const image = findImage(selectedImage);
+    const image = allImages.find((img) => img.id === selectedImage) ?? IMAGES[0];
     const ws = generateWorksheet(image.grid, selectedMath);
     setWorksheet(ws);
     setShowAnswers(false);
     setStep(3);
-  }, [selectedImage, selectedMath, findImage]);
+  }, [selectedImage, selectedMath, allImages]);
 
   const handleRegenerate = useCallback(() => {
-    const image = findImage(selectedImage);
+    const image = allImages.find((img) => img.id === selectedImage) ?? IMAGES[0];
     const ws = generateWorksheet(image.grid, selectedMath);
     setWorksheet(ws);
     setShowAnswers(false);
-  }, [selectedImage, selectedMath, findImage]);
+  }, [selectedImage, selectedMath, allImages]);
 
   const handlePrint = () => window.print();
 
