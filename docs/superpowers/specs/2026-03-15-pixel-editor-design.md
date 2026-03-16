@@ -140,9 +140,11 @@ The hook is called in `App.jsx` and its values are passed down as props.
 
 - Tab state: `'worksheet' | 'editor'` (display names: "Make Worksheet" / "Edit Images")
 - Tab bar rendered in the header area, **hidden on print** (`no-print` class)
-- Built-in images and custom images merged into one list: `[...IMAGES, ...customImages]`
-- This merged list is passed to `ImageSelector` and used in `getImageById`
-- **`getImageById` fallback:** if a worksheet was generated with a custom image that has since been deleted, `getImageById` returns `IMAGES[0]` (Lion) rather than `undefined`
+- Built-in images and custom images merged into one list: `const allImages = [...IMAGES, ...customImages]`
+- `allImages` is passed to `ImageSelector`
+- **`getImageById` is NOT used in `App.jsx`** — the static export from `images.js` only searches built-ins. Instead, `App.jsx` defines a local helper: `const findImage = (id) => allImages.find(img => img.id === id) ?? IMAGES[0]`
+- All call sites in `App.jsx` that previously called `getImageById` (`handleGenerate`, `handleRegenerate`, `usedColors`, `imageData`) are replaced with `findImage`
+- **Fallback:** if `findImage` is called with an id not in `allImages` (e.g. a deleted custom image), it returns `IMAGES[0]` (Lion)
 - **Reset while worksheet tab is active:** `App.jsx` holds `selectedImage` state. After `resetImages()` is called, if `selectedImage` is no longer in the merged list, `App.jsx` resets `selectedImage` to `IMAGES[0].id`. This is handled by a `useEffect` that watches `customImages` and validates the current selection.
 
 ---
