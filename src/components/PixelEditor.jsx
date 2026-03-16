@@ -1,13 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { COLORS } from '../data/colors';
 
-// Exported helper — creates a fresh 20x20 all-white (index 10) grid
-export function blankGrid() {
-  return Array(20)
-    .fill(null)
-    .map(() => Array(20).fill(10));
-}
-
 export default function PixelEditor({ grid, onChange, activeColor }) {
   const isPainting = useRef(false);
 

@@ -1,6 +1,7 @@
 // src/components/EditImagesTab.jsx
 import { useState, useCallback, useRef } from 'react';
-import PixelEditor, { blankGrid } from './PixelEditor';
+import PixelEditor from './PixelEditor';
+import { blankGrid } from '../utils/blankGrid';
 import { COLORS } from '../data/colors';
 
 const MAX_IMAGES = 50;
