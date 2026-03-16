@@ -374,3 +374,225 @@ body {
     print-color-adjust: exact;
   }
 }
+
+/* ============================================
+   TAB BAR
+   ============================================ */
+.tab-bar {
+  display: flex;
+  gap: 4px;
+  padding: 0 0 16px;
+  border-bottom: 2px solid #e5e7eb;
+  margin-bottom: 20px;
+}
+.tab-btn {
+  padding: 8px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: #f3f4f6;
+  color: #6b7280;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.tab-btn:hover { background: #e5e7eb; color: #374151; }
+.tab-btn.active {
+  background: #4f46e5;
+  color: #fff;
+  border-color: #4f46e5;
+}
+
+/* ============================================
+   EDIT IMAGES TAB
+   ============================================ */
+.edit-images-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: 40px;
+}
+
+/* Custom image list */
+.custom-image-list h2,
+.new-image-form h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  color: #374151;
+}
+.empty-state {
+  color: #9ca3af;
+  font-style: italic;
+  margin: 0 0 8px;
+}
+.custom-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.custom-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+.custom-list-name {
+  font-size: 0.9rem;
+  color: #374151;
+}
+.btn-icon-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #9ca3af;
+  transition: color 0.15s, background 0.15s;
+}
+.btn-icon-delete:hover { color: #ef4444; background: #fef2f2; }
+
+.btn-reset-danger {
+  background: none;
+  border: none;
+  color: #ef4444;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 4px 0;
+  text-decoration: underline;
+}
+.btn-reset-danger:hover { color: #dc2626; }
+
+/* Editor toolbar */
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.color-strip {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.color-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.1s, border-color 0.1s;
+  outline: none;
+}
+.color-swatch:hover { transform: scale(1.15); }
+.color-swatch.active {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 2px #4f46e5;
+  transform: scale(1.15);
+}
+.eraser-btn {
+  background: #f3f4f6;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  width: 28px;
+  height: 24px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: border-color 0.1s;
+}
+.eraser-btn.active {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 2px #4f46e5;
+}
+.toolbar-divider {
+  width: 1px;
+  height: 24px;
+  background: #d1d5db;
+  margin: 0 4px;
+}
+.toolbar-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 200px;
+}
+.name-input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+.name-input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+}
+.btn-save {
+  padding: 7px 16px;
+  background: #22c55e;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.btn-save:hover:not(:disabled) { background: #16a34a; }
+.btn-save:disabled { background: #d1d5db; color: #9ca3af; cursor: not-allowed; }
+
+.limit-message {
+  font-size: 0.8rem;
+  color: #ef4444;
+  margin: 0 0 8px;
+}
+
+/* Pixel editor grid */
+.pixel-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(20, 20px);
+  grid-template-rows: repeat(20, 20px);
+  width: 400px;
+  height: 400px;
+  border: 1px solid #d1d5db;
+  cursor: crosshair;
+  user-select: none;
+}
+.pixel-cell {
+  width: 20px;
+  height: 20px;
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+/* ImageSelector "My Images" label */
+.my-images-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9ca3af;
+  margin: 16px 0 8px;
+}
